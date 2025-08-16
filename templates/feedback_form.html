@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnePlus Nord 3 5G - Feedback Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* Animated background */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        margin: 0;
+        padding: 20px 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Floating particles */
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: -1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        animation: particleFloat 12s infinite linear;
+    }
+
+    @keyframes particleFloat {
+        0% {
+            transform: translateY(100vh) scale(0);
+            opacity: 0;
+        }
+        10% {
+            transform: translateY(90vh) scale(1);
+            opacity: 1;
+        }
+        90% {
+            transform: translateY(-10vh) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) scale(0);
+            opacity: 0;
+        }
+    }
+
+    /* Form container */
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        width: 95%;
+        animation: containerSlideIn 1s ease-out;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @keyframes containerSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header */
+    .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeInDown 1s ease-out 0.3s both;
+    }
+
+    .form-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-subtitle {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 300;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Form styling */
+    .form-group {
+        margin-bottom: 25px;
+        animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.5s; }
+    .form-group:nth-child(2) { animation-delay: 0.6s; }
+    .form-group:nth-child(3) { animation-delay: 0.7s; }
+    .form-group:nth-child(4) { animation-delay: 0.8s; }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #fff;
+        font-size: 1rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .required {
+        color: #ff6b6b;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        font-size: 1rem;
+        font-family: 'Poppins', sans-serif;
+        background: rgba(255, 255, 255, 0.9);
+        color: #333;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #4facfe;
+        box-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* Rating section */
+    .rating-section {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        margin: 30px 0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: fadeInUp 0.8s ease-out 1s both;
+    }
+
+    .rating-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 25px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .rating-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .rating-item {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .rating-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .rating-item label {
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .rating-item i {
+        font-size: 1.2rem;
+    }
+
+    /* Submit button */
+    .submit-container {
+        text-align: center;
+        margin-top: 40px;
+        animation: fadeInUp 0.8s ease-out 1.2s both;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        padding: 18px 50px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Back button */
+    .back-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+        color: #fff;
+    }
+
+    .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .container {
+            padding: 30px 20px;
+            margin: 20px;
+        }
+        
+        .form-title {
+            font-size: 2rem;
+        }
+        
+        .rating-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .submit-btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+    }
+
+    /* Decorative elements */
+    .deco-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        animation: decorFloat 8s ease-in-out infinite;
+    }
+
+    .deco-1 {
+        width: 100px;
+        height: 100px;
+        top: -50px;
+        right: -50px;
+        animation-delay: 0s;
+    }
+
+    .deco-2 {
+        width: 80px;
+        height: 80px;
+        bottom: -40px;
+        left: -40px;
+        animation-delay: 2s;
+    }
+
+    @keyframes decorFloat {
+        0%, 100% { 
+            transform: translateY(0px) rotate(0deg); 
+            opacity: 0.3;
+        }
+        50% { 
+            transform: translateY(-20px) rotate(180deg); 
+            opacity: 0.6;
+        }
+    }
+</style>
+<body>
+    <!-- Floating particles background -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Decorative elements -->
+        <div class="deco-circle deco-1"></div>
+        <div class="deco-circle deco-2"></div>
+        
+        <!-- Back button -->
+        <button class="back-btn" onclick="window.location.href='/'">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <!-- Header -->
+        <div class="form-header">
+            <h1 class="form-title"><i class="fas fa-mobile-alt"></i> OnePlus Nord 3 5G</h1>
+            <p class="form-subtitle">Share your experience with us</p>
+        </div>
+
+        <!-- Feedback Form -->
+        <form action="/submit-feedback" method="POST">
+            <!-- Personal Information -->
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <!-- Rating Section -->
+            <div class="rating-section">
+                <h3 class="rating-title"><i class="fas fa-star"></i> Rate Your Experience</h3>
+                <div class="rating-grid">
+                    <div class="rating-item">
+                        <label for="usability_review"><i class="fas fa-hand-pointer"></i> Usability</label>
+                        <select id="usability_review" name="usability_review" required>
+                            <option value="">Select Rating</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="very good">Very Good</option>
+                            <option value="good">Good</option>
+                            <option value="nice">Nice</option>
+                            <option value="bad">Bad</option>
+                            <option value="poor">Poor</option>
+                            <option value="very bad">Very Bad</option>
+                            <option value="worst">Worst</option>
+                        </select>
+                    </div>
+
+                    <div class="rating-item">
+                        <label for="design_review"><i class="fas fa-paint-brush"></i> Design</label>
+                        <select id="design_review" name="design_review" required>
+                            <option value="">Select Rating</option>
+                            <option value="outstanding">Outstanding</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="very good">Very Good</option>
+                            <option value="good">Good</option>
+                            <option value="bad">Bad</option>
+                            <option value="poor">Poor</option>
+                            <option value="disappointed">Disappointed</option>
+                            <option value="terrible">Terrible</option>
+                        </select>
+                    </div>
+
+                    <div class="rating-item">
+                        <label for="price_review"><i class="fas fa-dollar-sign"></i> Price Value</label>
+                        <select id="price_review" name="price_review" required>
+                            <option value="">Select Rating</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="very good">Very Good</option>
+                            <option value="good">Good</option>
+                            <option value="best">Best</option>
+                            <option value="bad">Bad</option>
+                            <option value="poor">Poor</option>
+                            <option value="very bad">Very Bad</option>
+                            <option value="worst">Worst</option>
+                        </select>
+                    </div>
+
+                    <div class="rating-item">
+                        <label for="sound_quality_review"><i class="fas fa-volume-up"></i> Sound Quality</label>
+                        <select id="sound_quality_review" name="sound_quality_review" required>
+                            <option value="">Select Rating</option>
+                            <option value="fantastic">Fantastic</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="very good">Very Good</option>
+                            <option value="good">Good</option>
+                            <option value="bad">Bad</option>
+                            <option value="poor">Poor</option>
+                            <option value="disappointed">Disappointed</option>
+                            <option value="terrible">Terrible</option>
+                        </select>
+                    </div>
+
+                    <div class="rating-item">
+                        <label for="battery_life_review"><i class="fas fa-battery-three-quarters"></i> Battery Life</label>
+                        <select id="battery_life_review" name="battery_life_review" required>
+                            <option value="">Select Rating</option>
+                            <option value="outstanding">Outstanding</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="very good">Very Good</option>
+                            <option value="good">Good</option>
+                            <option value="bad">Bad</option>
+                            <option value="poor">Poor</option>
+                            <option value="very bad">Very Bad</option>
+                            <option value="worst">Worst</option>
+                        </select>
+                    </div>
+
+                    <div class="rating-item">
+                        <label for="camera_quality_review"><i class="fas fa-camera"></i> Camera Quality</label>
+                        <select id="camera_quality_review" name="camera_quality_review" required>
+                            <option value="">Select Rating</option>
+                            <option value="fantastic">Fantastic</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="very good">Very Good</option>
+                            <option value="great">Great</option>
+                            <option value="bad">Bad</option>
+                            <option value="poor">Poor</option>
+                            <option value="disappointed">Disappointed</option>
+                            <option value="terrible">Terrible</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="form-group">
+                <label for="suggestions"><i class="fas fa-lightbulb"></i> Additional Comments & Suggestions</label>
+                <textarea id="suggestions" name="suggestions" placeholder="Share your thoughts, suggestions, or any additional feedback..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-container">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const numberOfParticles = 40;
+
+            for (let i = 0; i < numberOfParticles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 12 + 's';
+                particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Form validation and enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Add floating label effect
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (!this.value) {
+                        this.parentElement.classList.remove('focused');
+                    }
+                });
+            });
+
+            // Form submission animation
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                const submitBtn = document.querySelector('.submit-btn');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                submitBtn.disabled = true;
+            });
+        });
+    </script>
+</body>
+</html>
+</html>
